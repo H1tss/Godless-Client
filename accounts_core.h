@@ -1,4 +1,5 @@
 // Roblox account logic with no Windows calls in it, so tools/accounts_test can run it on any machine.
+// ik u gnna use this for dahood stand lil dahoodian dahoodish dahoodify type shit lol.
 #pragma once
 #include <functional>
 #include <sstream>
