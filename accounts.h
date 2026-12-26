@@ -1,5 +1,5 @@
 // Account manager: saved Roblox accounts, sign-in window, cookie import, launching as an account.
-// Cookies are encrypted with DPAPI (readable only by this Windows user), kept in %LOCALAPPDATA%\GodlessClient\Accounts,
+// Cookies are encrypted with DPAPI (readable only by the Windows user), kept in %LOCALAPPDATA%\GodlessClient\Accounts,
 // and never sent to the page. Keep that folder out of Mods and Store: those are what "Export my setup" shares.
 #pragma once
 #include <dpapi.h>
