@@ -2,6 +2,7 @@
 // Reads only the desktop image (DXGI Desktop Duplication) and draws in its own click-through window.
 // Nothing is injected, and no handle to Roblox can read or write its memory.
 // Needs Windows 10 2004 or newer. Uses no C++ standard library; every DLL entry point is loaded at run time.
+// This will NOT show in screen recording.
 #pragma once
 #include <windows.h>
 #include <d3d11.h>
