@@ -1,0 +1,5 @@
+1 ICON "app.ico"
+UI RCDATA "ui.html"
+LOADER RCDATA "WebView2Loader.dll"
+2 ICON "cube-g.ico"
+3 ICON "eclipse.ico"

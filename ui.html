@@ -1,0 +1,387 @@
+<!doctype html><meta charset="utf-8"><style>
+:root{--a:#fff;--line:#242424;--panel:#0c0c0cee}
+*{box-sizing:border-box;margin:0;user-select:none}body{height:100vh;background:#000;color:#fff;font:13px "Segoe UI",sans-serif;overflow:hidden}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#2c2c2c;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:var(--a)}
+canvas#bg{position:fixed;inset:0}header,nav,main{position:fixed}header{inset:0 0 auto;height:44px;display:flex;align-items:center;padding-left:18px;font-weight:600;letter-spacing:.4px}header i{flex:1}
+header::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--a),transparent)}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;transition:.25s cubic-bezier(.2,.8,.2,1)}
+header button{width:46px;height:44px}header button:hover{background:#fff;color:#000}
+nav{top:56px;left:12px;width:176px}nav button{display:flex;gap:12px;align-items:center;width:100%;padding:9px 14px;border-radius:10px;margin-bottom:2px}nav svg{width:17px;height:17px}
+nav button:hover:enabled{transform:translateX(4px);background:#1a1a1a}nav button.on{background:var(--a);color:#000;font-weight:600}
+main{inset:52px 14px 14px 204px}section{display:none;height:100%;animation:in .35s}section.on{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:12px;overflow:auto;padding:4px 10px 4px 4px}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+section>*{flex:none}#Home.on{justify-content:flex-end}
+h1{font:700 52px/1 "Bahnschrift","Segoe UI",sans-serif}h2{font-size:20px}.dim{color:#8b8b8b;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{background:var(--a);color:#000;padding:14px 40px;border-radius:12px;font-weight:700;font-size:16px}.big:hover:enabled{box-shadow:0 0 30px color-mix(in srgb,var(--a) 55%,transparent);transform:translateY(-2px)}
+.big.alt{background:#0c0c0c;color:#fff;border:1px solid var(--a)}button:disabled{opacity:.45;cursor:default}
+#bar{width:100%;height:4px;background:#222;border-radius:2px}#bar b{display:block;height:100%;width:0;background:var(--a);transition:width .4s;border-radius:2px}
+.b{border:1px solid #3a3a3a;border-radius:8px;padding:6px 12px;background:#000}.b:hover:enabled{background:var(--a);border-color:var(--a);color:#000}.b.pri{background:var(--a);color:#000;border-color:var(--a)}
+label,.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+input{accent-color:var(--a)}input[type=text]{background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:8px;user-select:text}
+input[type=range]{appearance:none;width:210px;flex:none;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--a) var(--f,50%),#2a2a2a var(--f,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 1px var(--a)}
+input[type=color]{width:44px;height:26px;background:none;border:0;flex:none}
+select{background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:6px 10px;font:inherit;min-width:170px;cursor:pointer}select:focus{border-color:var(--a);outline:0}
+input[type=checkbox]{appearance:none;flex:none;width:42px;height:24px;border-radius:12px;background:#39393d;position:relative;cursor:pointer;transition:background .25s}
+input[type=checkbox]::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008;transition:transform .3s cubic-bezier(.3,1.3,.5,1),background .25s}
+input[type=checkbox]:checked{background:var(--a)}input[type=checkbox]:checked::after{transform:translateX(18px);background:#000}
+textarea{width:100%;height:170px;background:#080808;color:#fff;border:1px solid #333;border-radius:10px;padding:12px;font:12px Consolas,monospace;user-select:text}
+[hidden]{display:none!important}
+.menu,#cols.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.tile{text-align:left;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-height:100px;animation:in .35s backwards}.tile:hover{border-color:var(--a);transform:translateY(-3px)}.tile b{display:block;font-size:16px;margin-bottom:6px}.tile span{color:#999;font-size:12px}
+#cols{width:100%}#cols h2{margin:14px 0 4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px}.card label{padding:8px 0;background:none;border:0}.card .b{margin:6px 6px 0 0}
+.grp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}
+/* group boxes */
+fieldset{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:2px 14px 6px}
+legend{padding:0 8px;font-weight:700;font-size:12px;color:var(--a)}
+fieldset .opt{background:none;border:0;border-radius:0;padding:9px 0;border-bottom:1px solid #1a1a1a}fieldset .opt:last-child{border:0}
+.name{min-width:0}.name b{display:block;font-weight:600}.name small{display:block;color:#7f7f7f;font-size:11px}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}.ctl output{width:58px;text-align:right;font-variant-numeric:tabular-nums}.ctl output.off{color:#666}
+.rs{width:24px;height:24px;border-radius:6px;color:#777}.rs:hover{background:#222;color:#fff}.rs.off{visibility:hidden}
+.seg{display:flex;border:1px solid #3a3a3a;border-radius:8px;overflow:hidden}.seg button{padding:5px 12px}.seg button.sel{background:var(--a);color:#000;font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.presets .tile{min-height:0;padding:10px 12px}.presets .tile b{font-size:13px;margin:0}.presets .tile span{font-size:11px}.presets .tile.sel{border-color:var(--a);box-shadow:0 0 14px color-mix(in srgb,var(--a) 35%,transparent)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 1px #444}.sw.sel{box-shadow:0 0 0 2px #fff,0 0 14px currentColor;transform:scale(1.12)}
+.studio{display:flex;gap:14px;width:100%}.studio>div:first-child{flex:none;width:190px}.studio>div:last-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pv{width:190px;height:190px;border-radius:14px;border:1px solid var(--line);background:repeating-conic-gradient(#1b1b1b 0 25%,#232323 0 50%) 0/20px 20px;display:block}
+.test{margin-top:8px;height:74px;border-radius:12px;border:1px dashed #444;display:grid;place-items:center;text-align:center;color:#777;font-size:11px;background:#0a0a0a;padding:6px}
+.toast{position:fixed;z-index:9;bottom:18px;right:18px;max-width:420px;background:#fff;color:#000;border:0;border-radius:10px;padding:12px 16px;box-shadow:0 8px 30px #000a;animation:in .3s}
+/* mini player */
+#mp{position:fixed;z-index:5;left:12px;bottom:12px;width:176px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#0b0b0bf5;overflow:hidden;display:grid;grid-template-columns:58px 1fr;gap:8px 10px;align-items:center}
+#mbg{position:absolute;inset:-30px;background:center/cover;filter:blur(22px) brightness(.38) saturate(1.5);transition:opacity .6s;opacity:0;pointer-events:none}#mp.art #mbg{opacity:1}
+#mp>:not(#mbg){position:relative}
+.deck{width:58px;height:58px}
+.disc{width:100%;height:100%;border-radius:50%;position:relative;background:#111 center/cover;animation:spin 6s linear infinite paused;box-shadow:0 4px 18px #000c,0 0 0 2px #050505,0 0 0 3px #3a3a3a}
+.disc::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,#0000003d 3px 4px),conic-gradient(from 20deg,transparent,#ffffff2e 40deg,transparent 90deg,transparent 180deg,#ffffff1f 220deg,transparent 270deg)}
+.disc::after{content:'';position:absolute;left:50%;top:50%;width:22%;height:22%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#000 0 28%,var(--a) 32% 55%,#0d0d0d 60%);box-shadow:0 0 6px #000}
+#mp:not(.art) .disc{background:radial-gradient(circle,#333 0 30%,#0e0e0e 31% 100%)}
+.playing .disc{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
+.mi{min-width:0}.mi b,.mi span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi b{font-size:12px}.mi span{color:#b5b5b5;font-size:11px}
+.eq{display:flex;gap:2px;height:12px;align-items:flex-end;margin-top:4px}.eq i{width:3px;height:3px;border-radius:2px;background:var(--a)}.playing .eq i{animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}@keyframes eq{to{height:12px}}
+.mb{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}.mb button{width:34px;height:28px;border-radius:9px;display:grid;place-items:center}.mb button:hover{background:#ffffff22}.mb button:active{transform:scale(.85)}.mb .pp{width:32px;height:32px;border-radius:50%;background:var(--a);color:#000}.mb .pp:hover{background:var(--a);transform:scale(1.08)}.mb svg{width:15px;height:15px;fill:currentColor}
+body.mini header,body.mini nav,body.mini main,body.mini canvas#bg,body.mini .toast{display:none}
+body.mini #mp{inset:0;width:auto;border-radius:0;border:1px solid #333;grid-template-columns:108px 1fr;grid-template-rows:1fr auto;gap:2px 16px;padding:16px}
+body.mini .deck{width:108px;height:108px;grid-row:1/3}body.mini .mi{align-self:end}body.mini .mi b{font-size:16px}body.mini .mi span{font-size:12px}
+body.mini .mb{grid-column:2;justify-content:flex-start;gap:8px}body.mini .mb #xp{margin-left:auto}
+nav button.on:hover:enabled{background:var(--a);color:#000}nav{top:50px}nav button{padding:8px 14px;margin-bottom:1px}
+.seek{grid-column:1/3;height:4px;border-radius:3px;background:#ffffff24;cursor:pointer;position:relative}.seek b{display:block;height:100%;width:0;border-radius:3px;background:var(--a)}.seek[hidden]+.mb{margin-top:0}.times{display:none}
+body.mini #mp{grid-template-rows:auto auto auto;align-content:center;row-gap:8px}body.mini .deck{grid-row:1/4}body.mini .seek,body.mini .times{grid-column:2}body.mini .mb{grid-column:2}
+body.mini .times{display:flex;justify-content:flex-end;position:absolute!important;right:16px;top:14px;font-size:10px;color:#bbb}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}.game{display:grid;grid-template-columns:56px 1fr;gap:6px 10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.game img,.game .ph{width:56px;height:56px;border-radius:10px;background:#1b1b1b;object-fit:cover}.game b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game .row{grid-column:1/3;gap:6px}.game .b{padding:4px 9px}.game select{min-width:0;flex:1;padding:4px}
+.line{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.meter{display:grid;grid-template-columns:180px 1fr 70px;gap:10px;align-items:center;width:100%}.meter span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.meter i{display:block;height:10px;border-radius:5px;background:var(--a)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;transition:transform .2s}.shots img:hover{transform:scale(1.04);border-color:var(--a)}
+.saved{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}.saved div{position:relative}.saved img{width:54px;height:54px;border-radius:10px;border:1px solid var(--line);background:#1d1d1d;cursor:pointer;display:block}.saved img:hover{border-color:var(--a)}.saved button{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-size:10px;line-height:18px}
+input.wide{flex:1;min-width:220px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:8px;user-select:text}
+.mb svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.mb .pp svg{width:16px;height:16px;stroke-width:3}
+svg.ln,.mb svg.ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.b svg,.rs svg,.saved button svg,header svg{width:14px;height:14px;vertical-align:-2px}.saved button svg{width:10px;height:10px;vertical-align:-1px}svg.full{fill:currentColor}
+.acc{justify-content:flex-start;gap:12px}.acc img,.acc .ph{width:40px;height:40px;border-radius:50%;background:#1b1b1b;flex:none}.acc .name{flex:1}.acc .name b,.acc .name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc .ctl{gap:6px}.acc .b{padding:4px 9px}#ck{min-width:0;width:220px;flex:none}
+</style><canvas id="bg"></canvas><header id="top">Godless Client<i></i><button onclick="send('min')"><svg class="ln" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button onclick="send('close')"><svg class="ln" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="mp"><div id="mbg"></div><div class="deck"><div class="disc"></div></div><div class="mi"><b id="mt">Spotify</b><span id="ma">Not playing</span><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div><div class="seek" id="seek" hidden><b></b></div><div class="times" id="times" hidden></div><div class="mb"><button title="Previous" onclick="send('sp:b')"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9.5 12z"/></svg></button><button class="pp" title="Play or pause" onclick="send('sp:p')"><span id="ppi"></span></button><button title="Next" onclick="send('sp:n')"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13l9.5-6.500z"/></svg></button><button id="xp" title="Mini player" onclick="mini()"><svg class="ln" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div></div><nav><button data-p="Home" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 3L22 11.5H19V21H14V15H10V21H5V11.5H2Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Home</span></button><button data-p="Games" ><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 7h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.6H9A4 4 0 0 1 2 14v-2a5 5 0 0 1 5-5zM7 10v2H5v1.5h2v2h1.5v-2h2V12h-2v-2zM16 10.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg><span>Games</span></button><button data-p="Accounts" ><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM3.500 21c0-4.400 3.800-7 8.500-7s8.500 2.600 8.500 7z"/></svg><span>Accounts</span></button><button data-p="Executors" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM6.5 9.5L9.5 12L6.5 14.5L8 16.2L13 12L8 7.8ZM12.5 14.5H17.5V16.5H12.5Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Executors</span></button><button data-p="Mods" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2L20.5 6.8L12 11.6L3.5 6.8ZM3 8.8L11 13.3V22L3 17.5ZM21 8.8V17.5L13 22V13.3Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mods</span></button><button data-p="Fast flags" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M13.5 2L4 13.5H10.5L9.5 22L20 9.5H13Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Fast flags</span></button><button data-p="Appearance" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM12 5V19A7 7 0 0 0 12 5Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Appearance</span></button><button data-p="Tweaks" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3 5H13V7H3ZM15 3H19V9H15ZM19 5H21V7H19ZM3 11H5V13H3ZM7 9H11V15H7ZM13 11H21V13H13ZM3 17H11V19H3ZM13 15H17V21H13ZM19 17H21V19H19Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Tweaks</span></button><button data-p="Motion" ><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h11v3H3zM7 11h14v3H7zM3 16h9v3H3z"/></svg><span>Motion</span></button><button data-p="Screenshots" ><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 5l1.5-2h5L16 5h5v15H3V5zM12 8.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>Screenshots</span></button><button data-p="Integrations" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M7.5 2H10V7H7.5ZM14 2H16.5V7H14ZM5 8H19V12A7 7 0 0 1 13.3 18.9V22H10.7V18.9A7 7 0 0 1 5 12Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Integrations</span></button><button data-p="Settings" ><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M21.74 9.75 L21.74 14.25 L19.04 14.29 L18.59 15.36 L20.48 17.30 L17.30 20.48 L15.36 18.59 L14.29 19.04 L14.25 21.74 L9.75 21.74 L9.71 19.04 L8.64 18.59 L6.70 20.48 L3.52 17.30 L5.41 15.36 L4.96 14.29 L2.26 14.25 L2.26 9.75 L4.96 9.71 L5.41 8.64 L3.52 6.70 L6.70 3.52 L8.64 5.41 L9.71 4.96 L9.75 2.26 L14.25 2.26 L14.29 4.96 L15.36 5.41 L17.30 3.52 L20.48 6.70 L18.59 8.64 L19.04 9.71ZM8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Settings</span></button></nav>
+<main><section id="Home" class="on"><h1>Godless<br>Client</h1><p id="pv" class="dim"></p><button class="b" onclick="pin('')">Use latest version</button><p id="st">Ready when you are</p><p id="pt" class="dim"></p>
+<div class="row"><button class="b" onclick="send('rejoin')">Rejoin last server</button><button class="b" onclick="send('region')">Show server region</button><button class="b" onclick="send('kill')">Force close Roblox</button></div><div id="bar"><b></b></div>
+<div class="row"><button id="go" class="big" onclick="play('launch')">Launch Roblox</button><button id="gs" class="big alt" onclick="play('studio')">Launch Studio</button></div></section><section id="Appearance"><label>Roblox window name<input id="t" type="text" maxlength="60" onchange="send('title:'+value)"></label><label>Animated background<input id="a" type="checkbox" onchange="anim=checked;send('anim:'+(checked?1:0))"></label><div class="opt"><div class="name"><b>Accent colour</b><small>Buttons, sliders and the mini player</small></div><div class="row" id="sws"></div></div></section><section id="Settings"><div class="grp" data-t="Launching" data-s="Website buttons and Studio"><label>Open website Play buttons with Godless<input id="h" type="checkbox" onchange="send('handler:'+(checked?1:0))"></label><label>Open Studio links and sign-in with Godless<input id="sl" type="checkbox" onchange="send('slinks:'+(checked?1:0))"></label><label>Double-click .rbxl files to open them in this Studio<input id="rb" type="checkbox" onchange="send('x:rbxl:'+(+checked))"></label><label>Use my mods and fast flags in Studio too<input id="sm" type="checkbox" onchange="send('smods:'+(checked?1:0))"></label></div><div class="grp" data-t="Storage and repair" data-s="Free space or fix a broken Roblox"><fieldset><legend>Disk space</legend><div class="opt"><div class="name"><b id="disk">Measuring…</b><small>Old versions are safe to remove</small></div><button class="b" onclick="send('x:clean');setTimeout(()=>send('x:disk'),3000)">Free up space</button></div></fieldset><fieldset><legend>Fix my Roblox</legend><div class="opt"><div class="name"><b>Clean reinstall</b><small>Keeps your mods, flags and settings</small></div><button class="b" onclick="fixRoblox()">Fix my Roblox</button></div><div class="opt"><div class="name"><b>Reinstall Studio too</b></div><input type="checkbox" id="rps"></div></fieldset></div>
+<div class="grp" data-t="Share your setup" data-s="Send your cursor, flags and mods to a friend"><p class="dim">Creates "Godless setup.zip" on your desktop. Importing replaces your mods and flags, and keeps your old ones in a profile called BeforeImport.</p><div class="row"><button class="b pri" onclick="send('x:export')">Export my setup</button><button class="b" onclick="confirm('Replace your mods and flags with the ones in the file?')&&send('x:import')">Import a setup</button></div></div>
+<div class="grp" data-t="Tray and hotkeys" data-s="Control music without leaving your game"><label>Keep Godless in the tray when minimised or closed<input id="tr" type="checkbox" onchange="send('x:tray:'+(+checked))"></label><label>Music hotkeys: Ctrl+Alt+P play, Ctrl+Alt+N next, Ctrl+Alt+B back<input id="hk" type="checkbox" onchange="send('x:hotkeys:'+(+checked))"></label></div>
+<div class="grp" data-t="Icon and shortcut" data-s="Change how Godless looks on your desktop"><label>Icon<select id="ic" class="b" onchange="send('icon:'+value)"><option value="1">Shard</option><option value="2">Cube G</option><option value="3">Eclipse</option></select></label><button class="b" onclick="send('shortcut')">Add desktop shortcut</button></div><div class="grp" data-t="Profiles and import" data-s="Save setups or bring them over"><button class="b" onclick="send('import')">Import from Bloxstrap or Fishstrap</button><label>Profile name (loading replaces current mods and flags)<input id="pn" type="text" maxlength="30"></label><div><button class="b" onclick="send('save:'+pn.value)">Save profile</button> <button class="b" onclick="send('load:'+pn.value)">Load profile</button></div></div></section><section id="Executors"><button class="b" onclick="send('exps')">Refresh</button><div id="cols">Loading from WEAO…</div></section>
+<section id="Games"><div class="row"><h2>Games</h2><div class="seg" id="gtabs"><button data-t="mine" class="sel">My games</button><button data-t="srv">Servers</button><button data-t="time">Playtime</button></div></div>
+<div class="grp" id="g-mine"><div class="row" style="width:100%"><input id="gadd" class="wide" placeholder="Paste a game link or its ID number"><button class="b pri" onclick="addGame()">Add to favourites</button></div><div class="games" id="glist"></div><p class="dim">Games you play through Godless show up here by themselves. A setup picked on a card is used when that game is launched through Godless.</p></div>
+<div class="grp" id="g-srv" hidden><div class="row" style="width:100%"><input id="gsrv" class="wide" placeholder="Paste a game link or its ID number"><button class="b pri" onclick="findServers()">Find servers</button></div><p class="dim" id="srvinfo"></p><div class="grp" id="slist"></div></div>
+<div class="grp" id="g-time" hidden><p id="total"></p><div class="grp" id="tlist"></div><p class="dim">Counted while Godless is open. Turn on the tray icon in Settings to keep it running.</p></div></section>
+<section id="Accounts"><div class="row"><h2>Accounts</h2><span class="dim" id="accnow"></span></div>
+<fieldset><legend>Add an account</legend><div class="opt"><div class="name"><b>Sign in with Roblox</b><small>Opens roblox.com in its own window. Your password goes to Roblox only</small></div><button class="b pri" onclick="send('acc:login')">Sign in</button></div>
+<div class="opt"><div class="name"><b>Sign in with a cookie</b><small>.ROBLOSECURITY of your own account. Anyone who has it can use the account</small></div><div class="ctl"><input id="ck" type="password" class="wide" placeholder="Paste the whole value" autocomplete="off" spellcheck="false"><button class="b" onclick="addCookie()">Add</button></div></div></fieldset>
+<div class="row" style="width:100%"><input id="accgame" class="wide" placeholder="Game link or ID to join (leave empty to open the Roblox app)"></div>
+<div class="grp" id="alist"></div>
+<p class="dim">The default account is used by Launch Roblox and by Play, Join and Rejoin. Play buttons on the Roblox website keep the website's own account. Cookies are encrypted for your Windows user and are never part of an exported setup.</p></section>
+<section id="Screenshots"><div class="row"><h2>Screenshots</h2><button class="b" onclick="send('x:shots')">Refresh</button><button class="b" onclick="send('x:shotfolder')">Open folder</button></div><p class="dim" id="shotinfo"></p><div class="shots" id="shots"></div></section>
+<section id="Mods"><div class="grp" data-t="Mod files" data-s="Fonts, sounds and textures"><p class="dim">Drop files here using the same folders Roblox uses, for example content\fonts.</p><button class="b" onclick="send('mods')">Open mods folder</button></div>
+<div class="grp" data-t="Cursor" data-s="Shapes, your own image, glow and size"><div class="studio"><div><canvas id="cv" class="pv" width="128" height="128"></canvas><div class="test" id="test">Move your mouse here<br>to try your cursor</div></div><div>
+<fieldset><legend>Your cursor</legend><div class="opt"><div class="name"><b>Cursor shape</b><small>Ready-made ones need no image</small></div><select id="shape" onchange="prev('c')"><option value="orig">Roblox arrow</option><option value="dot">Dot</option><option value="cross">Crosshair</option><option value="ring">Circle</option><option value="plus">Circle + dot</option><option value="own">My own image</option></select></div>
+<div class="opt"><div class="name"><b>Shape colour</b></div><input id="sc" type="color" value="#ffffff" oninput="prev('c')"></div>
+<div class="opt"><div class="name"><b>Where does your image click?</b><small>Arrows use the tip, dots use the middle</small></div><select id="hot" onchange="prev('c')"><option value="mid">Middle of the image</option><option value="tip">Top-left tip</option></select></div>
+<div class="opt"><div class="name"><b>Shift-lock cursor</b><small>The one in the middle when Shift Lock is on</small></div><select id="shift" onchange="prev('c')"><option value="orig">Leave Roblox's</option><option value="same">Same as my cursor</option><option value="dot">Dot</option><option value="cross">Crosshair</option><option value="ring">Circle</option><option value="plus">Circle + dot</option></select></div>
+<div class="opt"><div class="name"><b>Use my own image</b><small>A PNG with a see-through background looks best</small></div><input id="fc" type="file" accept="image/*" style="width:190px" onchange="pick(this,'c')"></div></fieldset>
+<fieldset><legend>Effects</legend><div class="opt"><div class="name"><b>Glow amount</b></div><div class="ctl"><input id="cg" type="range" min="0" max="24" value="8" oninput="prev('c')"></div></div><div class="opt"><div class="name"><b>Glow strength</b></div><div class="ctl"><input id="cp" type="range" min="1" max="6" value="2" oninput="prev('c')"></div></div><div class="opt"><div class="name"><b>Glow colour</b></div><input id="cc" type="color" value="#ffffff" oninput="prev('c')"></div><div class="opt"><div class="name"><b>Size %</b></div><div class="ctl"><input id="cs" type="range" min="50" max="150" value="100" oninput="prev('c')"></div></div><div class="opt"><div class="name"><b>Opacity</b></div><div class="ctl"><input id="ca" type="range" min="15" max="100" value="100" oninput="prev('c')"></div></div><div class="opt"><div class="name"><b>Invert colours</b></div><input id="ci" type="checkbox" onchange="prev('c')"></div></fieldset>
+<div class="row"><button class="b pri" onclick="save('c')">Apply to Roblox</button><button class="b" onclick="restore('c')">Restore Roblox default</button></div><p class="dim">Changes show up the next time you launch through Godless.</p></div></div><fieldset><legend>Saved cursors</legend><div class="opt"><div class="name"><b>Keep this one</b><small>Click a saved cursor to switch to it</small></div><button class="b" onclick="keepCursor()">Save current cursor</button></div><div class="saved" id="saved"></div></fieldset><fieldset><legend>Live glow while playing</legend><div class="opt"><div class="name"><b>Pulsing glow around the mouse</b><small>All the way left turns it off</small></div><input id="lv" type="range" max="48" value="0" oninput="fill(this)" onchange="send('live:'+value)"></div></fieldset></div>
+<div class="grp" data-t="Emote wheel" data-s="Restyle the wheel you open with the emote key"><div class="studio"><div><canvas id="wv" class="pv" width="128" height="128"></canvas><p class="dim" id="wn" style="margin-top:8px"></p></div><div>
+<fieldset><legend>Your emote wheel</legend>
+<div class="opt"><div class="name"><b>Use my own image</b><small>A PNG with a see-through background looks best</small></div><input id="fe" type="file" accept="image/*" style="width:190px" onchange="pick(this,'e')"></div></fieldset>
+<fieldset><legend>Effects</legend><div class="opt"><div class="name"><b>Glow amount</b></div><div class="ctl"><input id="eg" type="range" min="0" max="24" value="8" oninput="prev('e')"></div></div><div class="opt"><div class="name"><b>Glow strength</b></div><div class="ctl"><input id="ep" type="range" min="1" max="6" value="2" oninput="prev('e')"></div></div><div class="opt"><div class="name"><b>Glow colour</b></div><input id="ec" type="color" value="#ffffff" oninput="prev('e')"></div><div class="opt"><div class="name"><b>Size %</b></div><div class="ctl"><input id="es" type="range" min="50" max="150" value="100" oninput="prev('e')"></div></div><div class="opt"><div class="name"><b>Opacity</b></div><div class="ctl"><input id="ea" type="range" min="15" max="100" value="100" oninput="prev('e')"></div></div><div class="opt"><div class="name"><b>Invert colours</b></div><input id="ei" type="checkbox" onchange="prev('e')"></div></fieldset>
+<div class="row"><button class="b pri" onclick="save('e')">Apply to Roblox</button><button class="b" onclick="restore('e')">Restore Roblox default</button></div><p class="dim">Changes show up the next time you launch through Godless.</p></div></div></div><div class="grp" data-t="Sky" data-s="Swap Roblox's default sky"><div class="studio"><div><canvas id="skyv" class="pv" width="190" height="190"></canvas></div><div><fieldset><legend>Your sky</legend><div class="opt"><div class="name"><b>Style</b><small>Games with their own sky keep theirs</small></div><select id="sky" onchange="skyPreview()"><option value="night">Starry night</option><option value="sunset">Sunset</option><option value="candy">Cotton candy</option><option value="void">Black void</option><option value="own">My own picture</option></select></div><div class="opt"><div class="name"><b>My picture</b><small>Repeats on all four sides, so edges may show</small></div><input type="file" accept="image/*" style="width:190px" onchange="skyPick(this)"></div></fieldset><div class="row"><button class="b pri" id="skygo" onclick="skyApply()">Apply sky</button><button class="b" onclick="send('x:rmfile:sky')">Restore default sky</button><span class="dim" id="skyst"></span></div></div></div></div>
+<div class="grp" data-t="Font" data-s="Use your own font in every menu"><fieldset><legend>Font</legend><div class="opt"><div class="name"><b>Choose a .ttf or .otf file</b><small id="fontst">Using Roblox's fonts</small></div><input type="file" accept=".ttf,.otf" style="width:220px" onchange="asset(this,'font')"></div><div class="opt"><div id="fontv" style="font-size:24px">The quick brown fox jumps over 123</div></div></fieldset><button class="b" onclick="send('x:rmfile:font')">Restore default font</button></div>
+<div class="grp" data-t="Death sound" data-s="Pick what you hear when you reset"><fieldset><legend>Death sound</legend><div class="opt"><div class="name"><b>Choose an .ogg file</b><small id="sndst">Using Roblox's sound</small></div><input type="file" accept=".ogg" style="width:220px" onchange="asset(this,'sound')"></div><div class="opt"><audio id="sndv" controls style="height:32px;width:100%"></audio></div></fieldset><p class="dim">Games that play their own death sound will still use theirs.</p><button class="b" onclick="send('x:rmfile:sound')">Restore default sound</button></div></section>
+<section id="Fast flags"><div class="row"><h2>Fast flags</h2><button class="b" onclick="toggleRaw()">Edit raw JSON</button><span class="dim">Saved automatically. Applies on your next launch.</span></div>
+<div id="adv" hidden style="width:100%"><textarea id="ff" spellcheck="false" placeholder="{ }"></textarea><div class="row" style="margin-top:6px"><button class="b pri" onclick="rawSave()">Save JSON</button><span class="dim" id="raw"></span></div></div>
+<div class="presets" id="presets"></div><div id="fl" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
+</section>
+<section id="Tweaks"><div class="opt"><div class="name"><b>FPS cap</b><small id="fpsinfo">Roblox's own frame limit</small></div><select id="fps" onchange="value&&send('x:fps:'+value)"><option value="">Leave as it is</option><option value="-1">Roblox default</option><option>30</option><option>60</option><option>75</option><option>120</option><option>144</option><option>165</option><option>240</option></select></div><label>Turn off Windows game capture<input id="d" type="checkbox" onchange="send('tw:d'+(+checked))"></label><label>Turn off mouse acceleration<input id="m" type="checkbox" onchange="send('tw:m'+(+checked))"></label><label>Use the high-performance GPU for Roblox<input id="gp" type="checkbox" onchange="send('tw:g'+(+checked))"></label>
+<p class="dim">Draws over the Roblox window from outside. Adds some delay, so leave it off for competitive play. Screen recorders don't see the effect.</p></section>
+<section id="Motion"><fieldset><legend>Framegen &amp; motion blur</legend><div class="opt"><div class="name"><b>Enable</b><small id="fgst">Off</small></div><input id="fg" type="checkbox" onchange="send('x:fg:'+(+checked))"></div>
+<div class="opt"><div class="name"><b>Upscaling</b><small>Fills the screen. Start windowed, not F11. Alt+Tab frees the mouse</small></div><select id="fgs" onchange="send('x:fgscale:'+value)"><option value="100">Off</option><option value="77">Ultra quality</option><option value="67">Quality</option><option value="58">Balanced</option><option value="50">Performance</option></select></div>
+<div class="opt"><div class="name"><b>Graphics boost</b><small>Sharper, punchier colours. A filter, not DLSS</small></div><div class="ctl"><input id="bo" type="range" min="0" max="100" value="0" oninput="boOut.textContent=value+'%';send('x:boost:'+value)"><output id="boOut">0%</output></div></div>
+<div class="opt"><div class="name"><b>Works on</b><small>Ctrl+Alt+F leaves desktop mode. Upscaling is Roblox only</small></div><select id="fgw" onchange="send('x:fgwhere:'+value)"><option value="0">Roblox only</option><option value="1">Whole desktop + Roblox</option></select></div>
+<div class="opt"><div class="name"><b>Frame multiplier</b><small>Off = no extra frames. For no effects, also set blur and trails to 0%</small></div><select id="fgm" onchange="send('x:fgmul:'+value)"><option value="1">Off</option><option value="2">x2</option><option value="3">x3</option><option value="4">x4</option></select></div>
+<div class="opt"><div class="name"><b>Blur strength</b></div><div class="ctl"><input id="fgb" type="range" min="0" max="100" value="75" oninput="fgOut.textContent=value+'%';send('x:fgblur:'+value)"><output id="fgOut">75%</output></div></div>
+<div class="opt"><div class="name"><b>Real motion blur</b><small>Camera-style. Replaces Blur strength and Ghost trails</small></div><input id="rb" type="checkbox" onchange="send('x:rbon:'+(+checked))"></div>
+<div class="opt"><div class="name"><b>Shutter angle</b><small>180° is the film look</small></div><div class="ctl"><input id="rba" type="range" min="0" max="360" step="15" value="180" oninput="rbOut.textContent=value+'°';send('x:rbang:'+value)"><output id="rbOut">180°</output></div></div>
+<div class="opt"><div class="name"><b>Ghost trails</b><small>Mixes old frames in on purpose. 0 is clean</small></div><div class="ctl"><input id="fgt" type="range" min="0" max="100" value="0" oninput="fgTr.textContent=value+'%';send('x:fgtrail:'+value)"><output id="fgTr">0%</output></div></div>
+<div class="opt"><div class="name"><b>Run on NVIDIA GPU</b><small>For laptops</small></div><input id="fgn" type="checkbox" checked onchange="send('x:fgnv:'+(+checked))"></div></fieldset>
+<div class="presets" style="grid-template-columns:repeat(3,1fr)"><button class="tile" onclick="look(0,0)"><b>Smooth</b><span>Frames only</span></button><button class="tile" onclick="look(60,0)"><b>Cinematic</b><span>Soft blur</span></button><button class="tile" onclick="look(100,0)"><b>CapCut</b><span>Heavy and smooth</span></button></div><p class="dim">Hotkeys: <b>Ctrl+Alt+F</b> effects on or off, <b>Ctrl+Alt+B</b> real motion blur on or off.</p></section>
+<section id="Integrations"><label>Show my status on Discord<input id="r0" type="checkbox" onchange="send('rp:0'+(+checked))"></label><label>Show what game I’m in<input id="r1" type="checkbox" onchange="send('rp:1'+(+checked))"></label><label>Show my Roblox account<input id="r2" type="checkbox" onchange="send('rp:2'+(+checked))"></label><label>Let people join me<input id="r3" type="checkbox" onchange="send('rp:3'+(+checked))"></label><p id="ds"></p></section></main>
+<script>
+const $=s=>document.querySelector(s),send=m=>chrome.webview.postMessage(m);let anim=1,T=0,mx=-999,my=-999;
+document.getElementById('top').onmousedown=e=>{if(e.target.id=='top')send('drag')};
+document.querySelectorAll('nav button').forEach((b,i)=>{if(!i)b.className='on';b.onclick=()=>{document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')}});
+function init(t,a,h){$('#t').value=t;$('#a').checked=anim=a;$('#h').checked=h}
+function busy(v){$('#go').disabled=$('#gs').disabled=v}
+function play(m){busy(true);send(m)}
+function prog(s,p){if(p==-2)return toast(s);if(p==100)send('textures');if(p<0)toast(s);$('#st').textContent=s;$('#bar b').style.width=Math.max(p,0)+'%';busy(p>=0&&p<100)}
+const c=$('#bg'),g=c.getContext('2d'),R=Math.random,size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;onmousemove=e=>{mx=e.clientX;my=e.clientY};
+const N=[...Array(55)].map(()=>({x:R()*960,y:R()*600,u:R()-.5,v:R()-.5})),Q=[[720,170,62],[860,330,34],[560,110,24],[660,400,18]];
+const V=[0,1,2,3,4,5,6,7].map(i=>[i&1?1:-1,i&2?1:-1,i&4?1:-1]);
+function line(a,b,o){g.strokeStyle=`rgba(255,255,255,${o})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+const E=Q.map(()=>[0,0,0]),P2=[];let lt=0;function draw(t){requestAnimationFrame(draw);if(t-lt<32||document.hidden||!document.hasFocus()||document.body.classList.contains('mini'))return;lt=t;g.clearRect(0,0,c.width,c.height);if(!anim)return;T+=.012;g.fillStyle='#fff8';
+N.forEach((n,i)=>{n.x=(n.x+n.u*.8+c.width)%c.width;n.y=(n.y+n.v*.8+c.height)%c.height;g.fillRect(n.x-1,n.y-1,2,2);for(const m of N.slice(i+1)){const d=Math.hypot(n.x-m.x,n.y-m.y);if(d<110)line(n,m,.18*(1-d/110))}const d=Math.hypot(n.x-mx,n.y-my);if(d<170)line(n,{x:mx,y:my},.5*(1-d/170))});
+for(let i=P2.length;i--;){const p=P2[i];p.r+=12;const o=.5*(1-p.r/150);if(o<=0){P2.splice(i,1);continue}g.strokeStyle=`rgba(255,255,255,${o})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.stroke()}
+Q.forEach(([x,y,s],k)=>{const e=E[k],n=Math.hypot(mx-x,my-y)<s*2.5?1:0;e[0]+=((n?(mx-x)/90:0)-e[0])*.05;e[1]+=((n?(my-y)/90:0)-e[1])*.05;e[2]+=(n-e[2])*.07;const a=T*(k%2?-1:1)+k+e[0],b=.6+Math.sin(T+k)*.3*(1-e[2])+e[1];
+const P=V.map(([X,Y,Z])=>{const x1=X*Math.cos(a)-Z*Math.sin(a),z=X*Math.sin(a)+Z*Math.cos(a),y1=Y*Math.cos(b)-z*Math.sin(b),f=4/(4+Y*Math.sin(b)+z*Math.cos(b));return{x:x+x1*s*f,y:y+y1*s*f}});
+P.forEach((p,i)=>{[1,2,4].forEach(j=>{if(!(i&j))line(p,P[i|j],.35+.55*e[2])});g.fillRect(p.x-2,p.y-2,4,4)})})}
+const b64=e=>e.toDataURL().split(',')[1];
+function pin(v,n){send('pin:'+v);by=n||'';send('by:'+by);document.querySelectorAll('#cols input').forEach(c=>c.checked=c.dataset.n===by);$('#pv').textContent=v?'Locked to '+v:'Following the latest version'}
+function more(v,id,d,m,g,f){$('#pv').textContent=v?'Locked to '+v:'Following the latest version';$('#d').checked=d;$('#m').checked=m;$('#gp').checked=g;setFlags(f);send('exps')}
+const svgIcon=(d,c)=>'<svg class="'+(c||'ln')+'" viewBox="0 0 24 24"><path d="'+d+'"/></svg>',
+BACK=svgIcon('M15 5l-7 7 7 7'),CROSS=svgIcon('M6 6l12 12M18 6L6 18'),RESET=svgIcon('M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5'),STAR='M12 3.500l2.600 5.300 5.800.800-4.200 4.100 1 5.800L12 16.700l-5.200 2.800 1-5.800L3.600 9.600l5.800-.800z';
+const El=(p,t,x,k)=>{const e=document.createElement(t);e.textContent=x||'';if(k)e.className=k;p.append(e);return e};
+let L=null,cat=null,by='';
+const col=x=>{const p=x.platform||'';return x.extype=='wexternal'?1:/android/i.test(p)?2:/mac/i.test(p)?3:/ios/i.test(p)?4:0};
+function exps(l){L=l;const w=l.find(x=>x.title==watch&&x.updateStatus);if(w&&!told){told=1;toast(watch+' is updated and ready');send('flash')}show()}
+function show(){const box=$('#cols'),N=['Windows executors','Windows externals','Android','macOS','iOS'],all=L.filter(x=>!x.hidden);box.textContent='';box.className=cat===null?'menu':'';
+if(cat===null){N.forEach((n,i)=>{const a=all.filter(x=>col(x)==i),t=El(box,'button','','tile');El(t,'b',n);El(t,'span',a.filter(x=>x.updateStatus).length+' of '+a.length+' updated');t.onclick=()=>{cat=i;show()}});return}
+const bk=El(box,'button','','b back');bk.innerHTML=BACK+' All categories';bk.onclick=()=>{cat=null;show()};El(box,'h2',N[cat]);const g=El(box,'div','','grid');
+all.filter(x=>col(x)==cat).forEach(x=>{const d=El(g,'div','','card');El(d,'b',x.title);El(d,'p',(x.updateStatus?'● Updated':'○ Outdated')+', '+(x.free?'free':x.cost||'paid'));El(d,'p',x.detected?'⚠ Marked detected':'Marked undetected');
+if(cat<2&&x.rbxversion){const c=El(El(d,'label','Use this version'),'input');c.type='checkbox';c.dataset.n=x.title;c.checked=by==x.title;c.onchange=()=>c.checked?pin(x.rbxversion,x.title):pin('')}
+El(d,'button','Alert me','b').onclick=()=>{watch=x.title;told=0;send('watch:'+watch);toast('Watching '+watch+' while Godless is open')};
+if(x.websitelink)El(d,'button','Website','b').onclick=()=>send('url:'+x.websitelink)})}
+chrome.webview.addEventListener('message',e=>{try{exps(JSON.parse(e.data))}catch{$('#cols').textContent="Couldn't load WEAO. Press Refresh."}});
+let watch='',told=0;setInterval(()=>watch&&send('exps'),300000);
+function toast(s){const t=El(document.body,'div',s,'toast');setTimeout(()=>t.remove(),3500)}
+function extra(l,i,w,s){$('#lv').value=l;fill($('#lv'));$('#ic').value=i;watch=w;$('#pt').textContent='Played '+Math.floor(s/3600)+'h '+Math.floor(s/60%60)+'m through Godless'}
+onkeydown=e=>{if(e.ctrlKey&&e.key=='k'){e.preventDefault();const q=El(document.body,'input','','toast');q.type='text';q.placeholder='Search, then press Enter';q.focus();q.onblur=()=>q.remove();q.onkeydown=k=>{if(k.key=='Escape')q.blur();if(k.key!='Enter')return;const v=q.value.toLowerCase(),b=[...document.querySelectorAll('nav button')].find(b=>(b.dataset.p+' '+document.getElementById(b.dataset.p).textContent).toLowerCase().includes(v));if(b)b.click();q.blur()}}};
+function disc(n,bits,ok){by=n;[...bits].forEach((v,i)=>$('#r'+i).checked=v=='1');$('#ds').textContent=ok?'Join buttons show to other people, not to you.':'Discord status isn’t switched on in this build yet.'}
+function organise(s){const g=[...s.querySelectorAll(':scope>.grp')],back=El(s,'button','','b back'),m=El(s,'div','','menu');back.innerHTML=BACK+' Back';s.prepend(back,m);const go=d=>{g.forEach(e=>e.hidden=e!==d);m.hidden=!!d;back.hidden=!d};g.forEach(d=>{const t=El(m,'button','','tile');El(t,'b',d.dataset.t);El(t,'span',d.dataset.s);t.onclick=()=>go(d)});back.onclick=()=>go();go()}
+organise($('#Mods'));organise($('#Settings'));
+const TX={c:{},e:{}},OWN={c:null,e:null},F='gpsac';
+const fill=r=>r.style.setProperty('--f',100*(r.value-(+r.min||0))/((+r.max||100)-(+r.min||0))+'%');
+addEventListener('input',e=>e.target.type=='range'&&fill(e.target));
+function tex(k,r,b){const i=new Image;i.onload=()=>{TX[k][r]=i;prev(k)};i.src='data:image/png;base64,'+b}
+function texdone(){setTimeout(()=>{prev('c');prev('e')},150)}
+function pick(el,k){if(!el.files[0])return;const f=new FileReader;f.onload=()=>{const i=new Image;i.onload=()=>{OWN[k]=i;if(k=='c')$('#shape').value='own';send('x:store:own_'+k+'|'+shrink(i,k=='c'?256:512));prev(k)};i.onerror=()=>toast("That file isn't a picture I can read");i.src=f.result};f.readAsDataURL(el.files[0])}
+// Ready-made cursors, drawn on a square so the middle is the click point.
+function shapeImg(n,W){const e=document.createElement('canvas');e.width=e.height=W;const x=e.getContext('2d'),m=W/2,u=W/64,col=$('#sc').value;
+const two=f=>{x.strokeStyle=x.fillStyle='#000';f(2*u);x.strokeStyle=x.fillStyle=col;f(0)};x.lineCap='round';
+const dot=r=>two(o=>{x.beginPath();x.arc(m,m,r*u+o,0,7);x.fill()}),ring=r=>two(o=>{x.lineWidth=2*u+o*2;x.beginPath();x.arc(m,m,r*u,0,7);x.stroke()});
+if(n=='dot')dot(4);if(n=='ring'){ring(9)}if(n=='plus'){ring(10);dot(2)}
+if(n=='cross')two(o=>{x.lineWidth=2*u+o*2;x.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){x.moveTo(m+a*4*u,m+b*4*u);x.lineTo(m+a*13*u,m+b*13*u)}x.stroke()});return e}
+const PATHS=['content/textures/Cursors/KeyboardMouse/ArrowCursor.png','content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png'];
+let blank;function blankImg(){if(!blank){blank=document.createElement('canvas');blank.width=blank.height=64}return blank}
+// What Apply would write. Ready-made shapes and own images work even before Roblox is installed.
+function entries(k){let all=Object.entries(TX[k]);if(k!='c')return all;const sh=$('#shape').value,sl=$('#shift').value;
+if(sl=='orig')all=all.filter(([r])=>!/MouseLocked/.test(r));
+if(sh!='orig')for(const p of PATHS)if(!TX.c[p])all.push([p,blankImg()]);
+if(sl!='orig'&&(sl!='same'||sh!='orig')&&!TX.c[LOCK]){const b=document.createElement('canvas');b.width=b.height=32;all.push([LOCK,b])}return all}
+const LOCK='content/textures/MouseLockedCursor.png';
+function make(k,r,src){const V=n=>+$('#'+k+n).value,e=document.createElement('canvas'),W=e.width=src.width,H=e.height=src.height,x=e.getContext('2d'),s=V('s')/100;
+let img=src,box=[W*(1-s)/2,H*(1-s)/2,W*s,H*s];
+const lock=/MouseLocked/.test(r),shift=lock?$('#shift').value:'';
+if(k=='c'&&(/Arrow/.test(r)||(lock&&shift!='orig'))){const sh=lock&&shift!='same'?shift:$('#shape').value;
+ if(sh=='own'&&OWN.c){const o=OWN.c,tip=!lock&&$('#hot').value=='tip',w=W*(tip?.45:.6)*s,h=w*o.height/o.width;img=o;box=tip?[W/2,H/2,w,h]:[(W-w)/2,(H-h)/2,w,h]}
+ else if(sh!='orig'&&sh!='own')img=shapeImg(sh,W)}
+if(k=='e'&&OWN.e&&/SegmentedCircle/.test(r))img=OWN.e;
+x.globalAlpha=V('a')/100;x.filter=$('#'+k+'i').checked?'invert(1)':'none';
+if(V('g')){x.shadowColor=$('#'+k+'c').value;x.shadowBlur=V('g')*Math.max(1,W/128);for(let n=0;n<V('p');n++)x.drawImage(img,...box);x.shadowBlur=0;x.shadowColor='transparent'}
+x.drawImage(img,...box);return e}
+function prev(k){const o=$(k=='c'?'#cv':'#wv'),x=o.getContext('2d');document.querySelectorAll('#'+(k=='c'?'Mods':'Mods')+' input[type=range]').forEach(fill);
+let all=entries(k).filter(([r])=>!r.includes('@')&&(k=='e'||/\/ArrowCursor/.test(r))).sort((a,b)=>b[0].includes('Segmented')-a[0].includes('Segmented'));
+if(k=='e')$('#wn').textContent=all.length?'Found '+Object.keys(TX.e).length+' wheel images in your Roblox.':'Launch Roblox once through Godless so I can find the wheel images.';
+x.clearRect(0,0,o.width,o.height);if(!all.length){x.fillStyle='#888';x.font='11px Segoe UI';x.textAlign='center';x.fillText('Launch Roblox once',o.width/2,o.height/2-6);x.fillText('to see a preview',o.width/2,o.height/2+10);if(k=='c')$('#test').style.cursor='';return}
+o.width=all[0][1].width;o.height=all[0][1].height;const made=all.map(([r,i])=>make(k,r,i));made.forEach(m=>x.drawImage(m,0,0,o.width,o.height));
+if(k=='c')$('#test').style.cursor=`url(${made[0].toDataURL()}) ${made[0].width>>1} ${made[0].height>>1},auto`}
+function tuneString(k){return[...F].map(n=>$('#'+k+n).value).join()+','+(+$('#'+k+'i').checked)+(k=='c'?','+$('#shape').value+','+$('#hot').value+','+$('#sc').value+','+$('#shift').value:'')}
+function save(k){if(k=='c'&&$('#shape').value=='own'&&!OWN.c)return toast('Choose your image first');const all=entries(k);if(!all.length)return toast('Launch Roblox once through Godless first');
+send('untex:'+k);all.forEach(([r,i])=>send('tex:'+r+'|'+b64(make(k,r,i))));send('tune:'+k+':'+tuneString(k));toast('Saved. Launch Roblox through Godless to see it')}
+function restore(k){OWN[k]=null;$('#f'+k).value='';if(k=='c'){$('#shape').value='orig';$('#shift').value='orig'}send('x:unstore:own_'+k);send('untex:'+k);prev(k);toast('The default comes back on your next launch')}
+function tune(k,s){if(!s)return;const v=s.split(',');[...F].forEach((n,i)=>$('#'+k+n).value=v[i]);$('#'+k+'i').checked=v[5]=='1';if(k=='c'&&v[6]){$('#shape').value=v[6];$('#hot').value=v[7];$('#sc').value=v[8];$('#shift').value=v[9]||'orig'}prev(k)}
+let song='';const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
+function cover(u){document.querySelector('.disc').style.backgroundImage=$('#mbg').style.backgroundImage=u?`url(${u})`:'';$('#mp').classList.toggle('art',!!u)}
+function art(t,d){if(t===song&&d)cover('data:image/jpeg;base64,'+d)}
+function spot(t,ok){const p=t.includes(' - ');$('#mp').classList.toggle('playing',p);$('#ppi').innerHTML=p?PAUSE:PLAY;
+if(!p){if(!ok){song='';cover('');$('#mt').textContent='Spotify';$('#ma').textContent='Press play to open'}else if(!song)$('#ma').textContent='Paused';return}
+if(t===song)return;song=t;const i=t.indexOf(' - ');$('#ma').textContent=t.slice(0,i);$('#mt').textContent=t.slice(i+3);$('#mt').title=t;cover('');send('art:'+t)}
+$('#ppi').innerHTML=PLAY;
+function mini(){send('mini:'+(+document.body.classList.toggle('mini')))}
+setInterval(()=>send('sp'),1500);
+$('#mp').onmousedown=e=>{if(document.body.classList.contains('mini')&&!e.target.closest('button'))send('drag')};
+// ---- fast flags: the 18 Roblox currently honours ----
+let FL={};
+const flag=(n,v)=>{if(v===''||v==null)delete FL[n];else FL[n]=String(v)};
+const API=['D3D11','Vulkan','OpenGL'].map(a=>'FFlagDebugGraphicsPrefer'+a),TXQ='DFFlagTextureQualityOverrideEnabled',TXL='DFIntTextureQualityOverride';
+const GROUPS=[['Graphics',[
+ {t:'sel',n:'Graphics engine',d:'Leave on automatic unless the game looks broken or stutters',o:[['','Automatic'],['D3D11','DirectX 11'],['Vulkan','Vulkan'],['OpenGL','OpenGL']],get:()=>(API.find(a=>FL[a]=='True')||'').replace('FFlagDebugGraphicsPrefer',''),set:v=>API.forEach(a=>flag(a,v&&a.endsWith(v)?'True':''))},
+ {t:'sel',n:'Texture quality',d:'Highest can crash graphics cards with 4 GB of memory or less',o:[['','Automatic'],['0','Lowest'],['1','Low'],['2','Medium'],['3','Highest']],get:()=>FL[TXQ]=='True'?FL[TXL]||'':'',set:v=>{flag(TXQ,v===''?'':'True');flag(TXL,v)}},
+ {t:'sel',n:'Smooth edges (MSAA)',d:'Higher looks smoother and costs more FPS',o:[['','Automatic'],['1','Off (1x)'],['2','2x'],['4','4x']],k:'FIntDebugForceMSAASamples'},
+ {t:'num',n:'Force graphics level',d:'Overrides the in-game slider. Low is faster, 21 is max',k:'DFIntDebugFRMQualityLevelOverride',min:1,max:21,at:10}]],
+['Model detail distance',[
+ {t:'num',n:'Base distance',d:'How far away unions start losing detail. Lower is faster',k:'DFIntCSGLevelOfDetailSwitchingDistance',min:0,max:1000,step:10,at:250},
+ {t:'num',n:'Level 1 to 2',d:'Fine tuning. Most people can leave this alone',k:'DFIntCSGLevelOfDetailSwitchingDistanceL12',min:0,max:1000,step:10,at:250},
+ {t:'num',n:'Level 2 to 3',d:'Fine tuning',k:'DFIntCSGLevelOfDetailSwitchingDistanceL23',min:0,max:1000,step:10,at:500},
+ {t:'num',n:'Level 3 to 4',d:'Fine tuning',k:'DFIntCSGLevelOfDetailSwitchingDistanceL34',min:0,max:1000,step:10,at:750}]],
+['Grass',[
+ {t:'num',n:'Furthest grass',d:'0 hides grass completely',k:'FIntFRMMaxGrassDistance',min:0,max:1000,step:10,at:290},
+ {t:'num',n:'Full-detail grass',d:'Keep this below the furthest distance',k:'FIntFRMMinGrassDistance',min:0,max:1000,step:10,at:100},
+ {t:'num',n:'Grass movement',d:'Lower should mean calmer grass',k:'FIntGrassMovementReducedMotionFactor',min:0,max:100,at:100}]],
+['Sky, lighting and window',[
+ {t:'tri',n:'Plain grey sky',d:'Hides the skybox and stars',k:'FFlagDebugSkyGray'},
+ {t:'tri',n:'Freeze voxel lighting',d:'Saves FPS, but shadows and lights stop updating',k:'DFFlagDebugPauseVoxelizer'},
+ {t:'tri',n:'Manual Alt+Enter fullscreen',d:'Off uses exclusive fullscreen on Alt+Enter',k:'FFlagHandleAltEnterFullscreenManually'},
+ {t:'tri',n:'Ignore Windows screen scaling',d:'Sharper, smaller interface on scaled displays',k:'DFFlagDisableDPIScale'}]]];
+const ALLOWED=new Set([...API,TXQ,TXL,...GROUPS.flatMap(g=>g[1]).filter(c=>c.k).map(c=>c.k)]);
+const ROWS=[];
+function commit(){const s=JSON.stringify(FL,null,1);$('#ff').value=s;send('flags:'+s);paint()}
+function paint(){ROWS.forEach(f=>f());const bad=Object.keys(FL).filter(k=>!ALLOWED.has(k)).length;$('#raw').textContent=bad?bad+' of your flags are not on the list, so the game ignores them.':'';
+document.querySelectorAll('#presets .tile').forEach((t,i)=>t.classList.toggle('sel',Object.entries(PRESETS[i][2]).every(([k,v])=>(FL[k]??'')===v)&&(i<3||![...ALLOWED].some(k=>k in FL))))}
+for(const[title,list]of GROUPS){const fs=El($('#fl'),'fieldset');El(fs,'legend',title);
+for(const c of list){const row=El(fs,'div','','opt'),name=El(row,'div','','name');El(name,'b',c.n);El(name,'small',c.d);row.title=c.k||'';const ctl=El(row,'div','','ctl');
+ const set=v=>{if(c.set)c.set(v);else flag(c.k,v);commit()},get=()=>c.get?c.get():FL[c.k]??'';
+ if(c.t=='sel'){const s=El(ctl,'select');c.o.forEach(([v,l])=>El(s,'option',l).value=v);s.onchange=()=>set(s.value);ROWS.push(()=>s.value=get())}
+ if(c.t=='tri'){const g=El(ctl,'div','','seg'),b=[['','Default'],['True','On'],['False','Off']].map(([v,l])=>{const e=El(g,'button',l);e.onclick=()=>set(v);return[v,e]});ROWS.push(()=>b.forEach(([v,e])=>e.classList.toggle('sel',get()===v)))}
+ if(c.t=='num'){const r=El(ctl,'input'),o=El(ctl,'output'),x=El(ctl,'button','','rs');x.innerHTML=RESET;r.type='range';r.min=c.min;r.max=c.max;r.step=c.step||1;x.title='Back to default';
+  r.oninput=()=>{o.textContent=r.value;o.className='';fill(r)};r.onchange=()=>set(r.value);x.onclick=()=>set('');
+  ROWS.push(()=>{const v=get();r.value=v===''?c.at:v;o.textContent=v===''?'Default':v;o.className=v===''?'off':'';x.classList.toggle('off',v==='');fill(r)})}}}
+const PRESETS=[['Max FPS','Lowest visuals, no grass',{[TXQ]:'True',[TXL]:'1',FIntDebugForceMSAASamples:'1',DFIntDebugFRMQualityLevelOverride:'1',FIntFRMMaxGrassDistance:'0',FIntFRMMinGrassDistance:'0'}],
+['Balanced','Decent looks, lighter grass',{[TXQ]:'True',[TXL]:'2',FIntDebugForceMSAASamples:'2',FIntFRMMaxGrassDistance:'150',FIntFRMMinGrassDistance:'50'}],
+['Best looks','Needs a good PC',{[TXQ]:'True',[TXL]:'3',FIntDebugForceMSAASamples:'4',DFIntDebugFRMQualityLevelOverride:'21'}],
+['Roblox default','Clears the 18 settings',{}]];
+PRESETS.forEach(([n,d,v])=>{const t=El($('#presets'),'button','','tile');El(t,'b',n);El(t,'span',d);t.onclick=()=>{ALLOWED.forEach(k=>delete FL[k]);Object.assign(FL,v);commit();toast(n+' applied. Takes effect on next launch')}});
+function setFlags(s){try{const o=JSON.parse(s||'{}');FL={};for(const k in o)FL[k]=typeof o[k]=='boolean'?(o[k]?'True':'False'):String(o[k])}catch{FL={};$('#ff').value=s;$('#raw').textContent='Your saved flags are not valid JSON. Fix them here or pick a preset.';ROWS.forEach(f=>f());return}$('#ff').value=Object.keys(FL).length?JSON.stringify(FL,null,1):'';paint()}
+function toggleRaw(){const a=$('#adv');a.hidden=!a.hidden;if(!a.hidden){a.parentElement.scrollTop=0;$('#ff').focus({preventScroll:true})}}
+function rawSave(){try{const o=JSON.parse($('#ff').value||'{}');if(!o||typeof o!='object'||Array.isArray(o))throw 0;setFlags(JSON.stringify(o));commit();toast('Flags saved')}catch{$('#raw').textContent='That is not valid JSON, so nothing was saved.'}}
+// ---- appearance ----
+const ACC=['#ffffff','#ff7ac6','#b794ff','#63c7ff','#6fffc0','#ff5566'];
+function accent(a){if(!/^#[0-9a-f]{6}$/i.test(a))a=ACC[0];document.documentElement.style.setProperty('--a',a);document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('sel',s.dataset.c==a))}
+ACC.forEach(a=>{const b=El($('#sws'),'button','','sw');b.dataset.c=a;b.style.background=b.style.color=a;b.onclick=()=>{accent(a);send('accent:'+a)}});accent(ACC[0]);
+function studio(mods,links){$('#sm').checked=mods;$('#sl').checked=links}
+document.querySelectorAll('input[type=range]').forEach(fill);paint();prev('c');prev('e');
+addEventListener('click',e=>{if(anim)P2.push({x:e.clientX,y:e.clientY,r:4})});
+addEventListener('mousemove',e=>{const t=e.target.closest('.tile,.card');if(t){const r=t.getBoundingClientRect();t.style.backgroundImage=`radial-gradient(140px at ${e.clientX-r.left}px ${e.clientY-r.top}px,#ffffff1c,transparent)`}});
+addEventListener('mouseout',e=>{const t=e.target.closest('.tile,.card');if(t&&!t.contains(e.relatedTarget))t.style.backgroundImage='';if(!e.relatedTarget)mx=my=-999});
+addEventListener('keydown',e=>{if(e.key=='Escape')[...document.querySelectorAll('section.on button')].find(b=>b.classList.contains('back')&&b.offsetParent)?.click()});
+// ---- songs (Windows media controls) ----
+let songLen=0,artTimer;
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function media(t,a,playing,pos,dur){$('#mp').classList.toggle('playing',!!playing);$('#ppi').innerHTML=playing?PAUSE:PLAY;songLen=dur;
+$('#seek').hidden=$('#times').hidden=!dur;$('#seek b').style.width=(dur?Math.min(100,pos/dur*100):0)+'%';$('#times').textContent=dur?clock(pos)+' / '+clock(dur):'';
+if(!t){song='';cover('');$('#mt').textContent='Music';$('#ma').textContent='Nothing playing';return}
+const key=a+' - '+t;$('#mt').textContent=$('#mt').title=t;$('#ma').textContent=a;
+if(key!==song){song=key;cover('');clearTimeout(artTimer);artTimer=setTimeout(()=>$('#mp').classList.contains('art')||send('art:'+key),3000)}}
+function mediaArt(t,d){if(song.endsWith(' - '+t))cover('data:image/*;base64,'+d)}
+$('#seek').onclick=e=>{const r=$('#seek').getBoundingClientRect();if(songLen)send('x:seek:'+Math.floor((e.clientX-r.left)/r.width*songLen))};
+$('#seek').onmousedown=e=>e.stopPropagation();
+// ---- games ----
+let G=[],PROF=[];
+const idIn=t=>(String(t).match(/games\/(\d+)/)||String(t).match(/placeId=(\d+)/i)||String(t).trim().match(/^(\d+)$/)||[])[1];
+const played=s=>s<60?'under a minute':s<3600?Math.floor(s/60)+' min':Math.floor(s/3600)+'h '+Math.floor(s/60%60)+'m';
+function gameTab(t){document.querySelectorAll('#gtabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t==t));['mine','srv','time'].forEach(n=>$('#g-'+n).hidden=n!=t)}
+document.querySelectorAll('#gtabs button').forEach(b=>b.onclick=()=>gameTab(b.dataset.t));
+function addGame(){const id=idIn($('#gadd').value);if(!id)return toast('Paste the game page link or its ID number');$('#gadd').value='';send('x:add:'+id);toast('Looking it up…')}
+function profiles(j){PROF=JSON.parse(j);drawGames()}
+function games(j){G=JSON.parse(j).sort((a,b)=>b.fav-a.fav||b.last-a.last);drawGames()}
+function drawGames(){const box=$('#glist');box.textContent='';if(!G.length)El(box,'p','No games yet. Play one, or add a favourite above.','dim');
+for(const g of G){const c=El(box,'div','','game');if(/^https:\/\//.test(g.icon))El(c,'img').src=g.icon;else El(c,'div','','ph');const m=El(c,'div','','name');El(m,'b',g.name||'Game '+g.place);El(m,'small',g.secs?'Played '+played(g.secs):'Not played yet');
+const r=El(c,'div','','row'),btn=(t,f,tip)=>{const b=El(r,'button',t,'b');b.onclick=f;b.title=tip||'';return b};
+btn('Play',()=>send('x:join:'+g.place+'|'));btn('Servers',()=>{$('#gsrv').value=g.place;gameTab('srv');findServers()});btn('',()=>send('x:fav:'+g.id),'Favourite').innerHTML=svgIcon(STAR,g.fav?'ln full':'ln');
+const s=El(r,'select');s.title='Setup used for this game';El(s,'option','My current setup').value='';PROF.forEach(p=>El(s,'option',p).value=p);s.value=g.profile;s.onchange=()=>send('x:setprofile:'+g.id+'|'+s.value);
+btn('',()=>send('x:forget:'+g.id),'Remove from this list').innerHTML=CROSS}
+const t=G.filter(g=>g.secs>0).sort((a,b)=>b.secs-a.secs),sum=t.reduce((n,g)=>n+g.secs,0),list=$('#tlist');list.textContent='';$('#total').textContent=sum?'Tracked playtime: '+played(sum):'Nothing tracked yet.';
+t.slice(0,12).forEach(g=>{const r=El(list,'div','','meter');El(r,'span',g.name||g.place);El(El(r,'div'),'i').style.width=Math.max(2,g.secs/t[0].secs*100)+'%';El(r,'small',played(g.secs),'dim')})}
+function findServers(){const id=idIn($('#gsrv').value);if(!id)return toast('Paste the game page link or its ID number');$('#slist').textContent='';$('#srvinfo').textContent='Looking for servers…';send('x:servers:'+id)}
+function servers(place,j){const list=$('#slist');list.textContent='';let d;try{d=JSON.parse(j).data}catch{}
+if(!d){$('#srvinfo').textContent="Roblox didn't answer. Wait a few seconds and try again.";return}$('#srvinfo').textContent=d.length?d.length+' public servers with space, busiest first':'No public servers with space right now.';
+for(const s of d){const r=El(list,'div','','line');El(r,'span',(s.playing||0)+' / '+s.maxPlayers+' players'+(s.ping?'  ·  '+s.ping+' ms average ping':'')+(s.fps?'  ·  '+Math.round(s.fps)+' server FPS':''));El(r,'button','Join','b').onclick=()=>send('x:join:'+place+'|'+s.id)}}
+// ---- accounts (the page never receives a cookie) ----
+let ACC_LIST=[];
+function addCookie(){const v=$('#ck').value.trim();if(!v)return toast('Paste the cookie first');$('#ck').value='';send('acc:cookie:'+v)}
+function accounts(j){ACC_LIST=JSON.parse(j).sort((a,b)=>b.def-a.def||a.name.localeCompare(b.name));const box=$('#alist');box.textContent='';
+const d=ACC_LIST.find(a=>a.def);$('#accnow').textContent=d?'Launching as '+d.name:'Launching with whatever account Roblox remembers';
+if(!ACC_LIST.length)El(box,'p','No accounts saved yet.','dim');
+for(const a of ACC_LIST){const r=El(box,'div','','line acc');if(/^https:\/\//.test(a.avatar))El(r,'img').src=a.avatar;else El(r,'div','','ph');
+const n=El(r,'div','','name');El(n,'b',a.display||a.name);El(n,'small','@'+a.name+(a.expired?'  ·  sign-in expired, add it again':''));
+const c=El(r,'div','','ctl'),btn=(t,f,k)=>{const b=El(c,'button',t,k||'b');b.onclick=f;return b};
+btn('Launch',()=>launchAs(a.id),'b pri');btn(a.def?'Default \u2713':'Make default',()=>send('acc:default:'+(a.def?'':a.id)));
+btn('Check',()=>send('acc:check:'+a.id));btn('Remove',()=>{if(confirm('Remove '+a.name+' from Godless? Its sign-in stays valid on Roblox until you log that session out.'))send('acc:remove:'+a.id)})}}
+function launchAs(id){const t=$('#accgame').value.trim(),p=t?idIn(t):'';if(t&&!p)return toast('Paste the game page link or its ID number');send('acc:play:'+id+'|'+p)}
+// ---- screenshots ----
+function shots(j){const l=JSON.parse(j),box=$('#shots');box.textContent='';$('#shotinfo').textContent=l.length?'Click a picture to open it':'No screenshots yet. They appear here after you take one in Roblox.';
+for(const n of l){const i=El(box,'img');i.loading='lazy';i.src='https://shots.godless/'+encodeURIComponent(n);i.title=n;i.onclick=()=>send('x:shot:'+n)}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p=='Games')send('x:games');if(b.dataset.p=='Accounts')send('acc:list');if(b.dataset.p=='Screenshots')send('x:shots');if(b.dataset.p=='Settings')send('x:disk')}));
+// ---- saved cursors and pictures ----
+function shrink(i,max){const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL()}
+const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const SAVED={};
+function stored(k,v){if(k=='own_c'||k=='own_e'){if(!/^data:image\//.test(v))return;load(v).then(i=>{OWN[k.slice(4)]=i;prev(k.slice(4))});return}
+if(k.startsWith('cur_')){try{const c=JSON.parse(v);if(/^data:image\//.test(c.thumb)&&(!c.img||/^data:image\//.test(c.img))){SAVED[k]=c;drawSaved()}}catch{}}}
+function drawSaved(){const box=$('#saved');box.textContent='';for(const k of Object.keys(SAVED).sort()){const w=El(box,'div'),i=El(w,'img');i.src=SAVED[k].thumb;i.onclick=()=>useCursor(SAVED[k]);
+const rm=El(w,'button');rm.innerHTML=CROSS;rm.onclick=()=>{delete SAVED[k];send('x:unstore:'+k);drawSaved()}}}
+function keepCursor(){if($('#shape').value=='own'&&!OWN.c)return toast('Choose your image first');const all=entries('c').filter(([r])=>/\/ArrowCursor\.png/.test(r));if(!all.length)return toast('Pick a shape or image first');
+const k='cur_'+Date.now(),v={t:tuneString('c'),img:$('#shape').value=='own'?shrink(OWN.c,256):'',thumb:make('c',all[0][0],all[0][1]).toDataURL()};SAVED[k]=v;send('x:store:'+k+'|'+JSON.stringify(v));drawSaved();toast('Cursor saved')}
+async function useCursor(v){if(!/^data:image\//.test(v.thumb))return;if(v.img){OWN.c=await load(v.img);send('x:store:own_c|'+v.img)}tune('c',v.t);save('c')}
+// ---- font, death sound, sky ----
+const readFile=f=>new Promise(ok=>{const r=new FileReader;r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+async function asset(el,kind){const f=el.files[0];if(!f)return;if(f.size>8e6)return toast('That file is too big. Keep it under 8 MB');const u=await readFile(f),d=u.slice(u.indexOf(',')+1);send('x:file:'+kind+'|'+d);
+if(kind=='sound')$('#sndv').src='data:audio/ogg;base64,'+d;else{const face=new FontFace('mine','url(data:font/ttf;base64,'+d+')');face.load().then(x=>{document.fonts.add(x);$('#fontv').style.fontFamily='mine'},()=>{})}}
+function assets(font,sound,sky){$('#fontst').textContent=font?'Using your own font':"Using Roblox's fonts";$('#sndst').textContent=sound?'Using your own sound':"Using Roblox's sound";$('#skyst').textContent=sky?'Custom sky is on':''}
+const SKIES={night:[[2,3,12],[20,24,60],[5,6,18],700],sunset:[[40,30,90],[255,140,90],[60,30,50],0],candy:[[130,190,255],[255,170,215],[200,160,230],60],void:[[0,0,0],[0,0,0],[0,0,0],0]};
+let skyImg=null;
+const seeded=n=>()=>(n=(n*48271)%2147483647)/2147483647;
+// One face of the cube. Colour depends only on height above the horizon, so the edges always meet.
+function skyFace(face,style,N){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+if(style=='own'){const k=Math.max(N/skyImg.width,N/skyImg.height),w=skyImg.width*k,h=skyImg.height*k;x.drawImage(skyImg,(N-w)/2,(N-h)/2,w,h);
+ if(face=='up'||face=='dn'){const row=x.getImageData(0,face=='up'?0:N-1,N,1).data;let r=0,g=0,b=0;for(let i=0;i<row.length;i+=4){r+=row[i];g+=row[i+1];b+=row[i+2]}x.fillStyle=`rgb(${r/N|0},${g/N|0},${b/N|0})`;x.fillRect(0,0,N,N)}return c}
+const[top,mid,low,stars]=SKIES[style],img=x.createImageData(N,N),d=img.data,side=face!='up'&&face!='dn';
+for(let py=0,i=0;py<N;py++)for(let px=0;px<N;px++,i+=4){const u=2*px/(N-1)-1,v=2*py/(N-1)-1,len=Math.hypot(u,v,1),e=(side?-v:face=='up'?1:-1)/len,to=e>=0?top:low,t=Math.pow(Math.min(1,Math.abs(e)),.6),dither=Math.random()-.5;
+ for(let n=0;n<3;n++)d[i+n]=mid[n]+(to[n]-mid[n])*t+dither;d[i+3]=255}
+x.putImageData(img,0,0);const r=seeded(7+['bk','dn','ft','lf','rt','up'].indexOf(face));
+if(face!='dn')for(let n=0;n<stars;n++){const px=r()*N,py=r()*(side?N*.48:N),size=r()<.93?1:2;x.fillStyle=`rgba(255,255,255,${.3+r()*.7})`;x.fillRect(px,py,size,size)}return c}
+// DDS with BC1 (DXT1) compression and mipmaps, the format of Roblox's own sky files.
+function dds(src){const sizes=[];for(let s=src.width;s>=1;s>>=1)sizes.push(s);const bytes=s=>Math.ceil(s/4)**2*8,out=new Uint8Array(128+sizes.reduce((n,s)=>n+bytes(s),0)),h=new DataView(out.buffer);
+[[0,0x20534444],[4,124],[8,0xA1007],[12,src.height],[16,src.width],[20,bytes(src.width)],[28,sizes.length],[76,32],[80,4],[84,0x31545844],[108,0x401008]].forEach(([o,v])=>h.setUint32(o,v,true));
+let off=128,level=src;
+for(const s of sizes){if(s!=src.width){const c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(level,0,0,s,s);level=c}
+ const d=level.getContext('2d').getImageData(0,0,s,s).data;
+ for(let by=0;by<s;by+=4)for(let bx=0;bx<s;bx+=4){const p=[];for(let y=0;y<4;y++)for(let x=0;x<4;x++){const i=4*(Math.min(s-1,by+y)*s+Math.min(s-1,bx+x));p.push([d[i],d[i+1],d[i+2]])}
+  let lo=[255,255,255],hi=[0,0,0];for(const c of p)for(let n=0;n<3;n++){lo[n]=Math.min(lo[n],c[n]);hi[n]=Math.max(hi[n],c[n])}
+  const to565=c=>(c[0]>>3)<<11|(c[1]>>2)<<5|c[2]>>3,from=v=>[(v>>11)*255/31,(v>>5&63)*255/63,(v&31)*255/31];let c0=to565(hi),c1=to565(lo),bits=0;
+  if(c0<c1)[c0,c1]=[c1,c0];
+  if(c0!=c1){const a=from(c0),b=from(c1),pal=[a,b,a.map((v,n)=>(2*v+b[n])/3),a.map((v,n)=>(v+2*b[n])/3)];
+   p.forEach((c,i)=>{let best=0,bd=1e9;pal.forEach((q,j)=>{const e=(c[0]-q[0])**2+(c[1]-q[1])**2+(c[2]-q[2])**2;if(e<bd){bd=e;best=j}});bits|=best<<(2*i)})}
+  h.setUint16(off,c0,true);h.setUint16(off+2,c1,true);h.setUint32(off+4,bits>>>0,true);off+=8}}
+return out}
+const bytes64=a=>{let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)};
+function skyPreview(){const s=$('#sky').value,c=$('#skyv'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+if(s=='own'&&!skyImg){x.fillStyle='#888';x.textAlign='center';x.fillText('Choose a picture',95,95);return}x.drawImage(skyFace('ft',s,190),0,0)}
+function skyPick(el){if(el.files[0])load(URL.createObjectURL(el.files[0])).then(i=>{skyImg=i;$('#sky').value='own';skyPreview()},()=>toast("That file isn't a picture I can read"))}
+async function skyApply(){const s=$('#sky').value;if(s=='own'&&!skyImg)return toast('Choose your picture first');$('#skygo').disabled=true;
+for(const f of['bk','dn','ft','lf','rt','up']){$('#skyst').textContent='Painting the sky… '+f;await new Promise(r=>setTimeout(r,20));send('x:file:sky_'+f+'|'+bytes64(dds(skyFace(f,s,512))))}
+$('#skygo').disabled=false;toast('Sky saved. It applies on your next launch')}
+// ---- tweaks and settings ----
+function smooth(on,blur){$('#fg').checked=on;$('#fgb').value=blur;$('#fgOut').textContent=blur+'%';fill($('#fgb'))}
+function fgx(m,t){$('#fgm').value=m;$('#fgt').value=t;$('#fgTr').textContent=t+'%';fill($('#fgt'))}
+function rbx(on,d){$('#rb').checked=!!on;$('#rba').value=d;$('#rbOut').textContent=d+'°';fill($('#rba'))}
+function look(b,t){if($('#rb').checked){$('#rb').checked=false;send('x:rbon:0')}for(const[id,v]of[['#fgb',b],['#fgt',t]]){const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}}
+function fgStatus(t){$('#fgst').textContent=t}
+function options(tray,hot,rbxl,fps,chosen){$('#tr').checked=tray;$('#hk').checked=hot;$('#rb').checked=rbxl;$('#fps').value=chosen;
+$('#fpsinfo').textContent=fps==-2?"Run Roblox once so this can take effect":fps==-1?'Roblox is on its default limit':'Roblox is currently set to '+fps}
+function disk(p,st){$('#disk').textContent='Roblox '+p+' MB  ·  Studio '+st+' MB'}
+function fixRoblox(){if(confirm('Delete the installed Roblox files and download them again on the next launch?'))send('x:repair:'+(+$('#rps').checked))}
+skyPreview();prev('c');
+draw();send('ready');
+</script>
