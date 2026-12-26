@@ -1,4 +1,4 @@
-// Games, servers, mods (sky/font/sound), FPS cap, cleanup, repair, sharing, tray, hotkeys, screenshots.
+// Games, servers, mods (sky/font/sound), FPS cap, cleanup, repair, sharing, tray, hotkeys, screenshots sooo sigmaaaa this is why its top ten tung tung tung bootstrappers.
 #pragma once
 
 void toPage(const std::wstring& script) { PostMessageW(win, WM_APP + 2, 0, (LPARAM) new std::wstring(script)); }
