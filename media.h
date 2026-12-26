@@ -2,6 +2,7 @@
 // MinGW ships no header for this WinRT API, so the few methods used are called by vtable slot.
 // Interface IDs and slot order come from Microsoft's metadata (the `windows` Rust crate, 0.58).
 // If anything is unavailable, the launcher falls back to reading Spotify's window title.
+// spicey miniplayer frrrrrrrrr
 #pragma once
 
 std::atomic<bool> smtcLive{false};
